@@ -1,0 +1,42 @@
+<svg width="64" height="64" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="qBgGrad" x1="8" y1="6" x2="94" y2="94" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="55%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="qTailGrad" x1="56" y1="56" x2="78" y2="78" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#7DD3FC"/>
+    </linearGradient>
+  </defs>
+  <!-- Squircle container -->
+  <rect x="4" y="4" width="92" height="92" rx="26" fill="url(#qBgGrad)"/>
+  <rect x="5" y="5" width="90" height="90" rx="25" stroke="white" stroke-opacity="0.18" stroke-width="2"/>
+
+  <!-- Outer clean geometric Q ring -->
+  <circle
+    cx="47"
+    cy="47"
+    r="24"
+    stroke="#FFFFFF"
+    stroke-width="10.5"
+  />
+
+  <!-- Crisp Smart Q tail extending bottom-right cleanly from ring -->
+  <path
+    d="M 59 59 L 76 76"
+    stroke="url(#qTailGrad)"
+    stroke-width="10.5"
+    stroke-linecap="round"
+  />
+
+  <!-- Three progressive queue-flow dots centered cleanly inside Q core -->
+  <circle cx="37.5" cy="46.5" r="2.8" fill="#93C5FD" fill-opacity="0.75"/>
+  <circle cx="47" cy="46.5" r="3.2" fill="#DBEAFE"/>
+  <circle cx="56.5" cy="46.5" r="3.6" fill="#FFFFFF"/>
+
+  <!-- Subtle top-right smart pulse beacon -->
+  <circle cx="77" cy="23" r="4.5" fill="#38BDF8"/>
+  <circle cx="77" cy="23" r="2.1" fill="#FFFFFF"/>
+</svg>

@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  body {
+    background-color: #F7F9FC;
+    color: #14213D;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Poppins", "Inter", system-ui, sans-serif;
+    letter-spacing: -0.02em;
+    color: #14213D;
+  }
+}
+
+/* Reusable Clean & Minimal UI Primitives */
+@layer components {
+  .ql-input {
+    @apply w-full h-11 px-4 bg-[#F7F9FC] border border-slate-200 rounded-xl text-sm font-medium text-[#14213D] placeholder:text-slate-400 focus:bg-white focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 outline-none transition-all duration-150;
+  }
+
+  .ql-label {
+    @apply block text-xs font-semibold text-[#14213D] mb-1.5 tracking-wide;
+  }
+
+  .ql-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs sm:text-sm font-semibold shadow-sm hover:shadow transition-all duration-200 active:scale-[0.98];
+  }
+
+  .ql-btn-navy {
+    @apply inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-[#14213D] hover:bg-[#0f192e] text-white text-xs sm:text-sm font-semibold shadow-sm hover:shadow transition-all duration-200 active:scale-[0.98];
+  }
+
+  .ql-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-white hover:bg-[#EAF2FF]/60 text-[#14213D] text-xs sm:text-sm font-semibold border border-slate-200 hover:border-[#2563EB]/40 transition-all duration-200 active:scale-[0.98];
+  }
+
+  .ql-card {
+    @apply bg-white rounded-2xl border border-slate-200/80 shadow-soft transition-all duration-200;
+  }
+}
+
+/* Subtle Clean Gradients */
+.gradient-hero {
+  background: radial-gradient(90% 80% at 50% 0%, rgba(234, 242, 255, 0.75) 0%, #F7F9FC 60%, #FFFFFF 100%);
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #F7F9FC;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Marquee infinite scroll container */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
